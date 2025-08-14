@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #e0f7fa;
+      text-align: center;
+      transition: background 1s;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    #weatherCanvas {
+      position: fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #80deea;
+      position: relative;
+      z-index:1;
+    }
+
+    form {
+      margin-bottom: 20px;
+      position: relative;
+      z-index:1;
+    }
+
+    input {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background-color: #1e1e2f;
+      color: #e0f7fa;
+    }
+
+    .button-group {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      background-color: #26c6da;
+      color: #0f0c29;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      z-index:1;
+    }
+
+    button:hover {
+      background-color: #00acc1;
+    }
+
+    #weatherResult {
+      background-color: #1e1e2f;
+      border-radius: 15px;
+      padding: 20px;
+      display: inline-block;
+      text-align: center;
+      min-width: 250px;
+      box-shadow: 0 0 20px rgba(38, 198, 218, 0.4);
+      transition: transform 0.3s, opacity 0.5s;
+      opacity: 0;
+      position: relative;
+      z-index:1;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    #weatherResult img {
+      width: 100px;
+      height: 100px;
+    }
+
+    #friendlyMessage {
+      margin-top: 10px;
+      font-style: italic;
+      color: #80deea;
+    }
+
+    .error {
+      color: #ff6b6b;
+    }
+
+    /* Hourly forecast */
+    .hourly-forecast {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .hourly-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 14px;
+    }
+    .hourly-item img {
+      width: 30px;
+      height: 30px;
+    }
+
+    /* Responsive for small screens */
+    @media (max-width: 500px) {
+      .button-group {
+        flex-direction: column;
+      }
+      input {
+        width: 80%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="weatherCanvas"></canvas>
+
+  <h1>Weather Dashboard 🌤️</h1>
+
+  <form id="weatherForm">
+    <input type="text" id="cityInput" placeholder="Enter city" required />
+    <div class="button-group">
+      <button type="submit">Get Weather</button>
+      <button type="button" id="toggleTemp">Show °F</button>
+    </div>
+  </form>
+
+  <div id="weatherResult"></div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
